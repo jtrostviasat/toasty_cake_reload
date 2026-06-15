@@ -1,0 +1,33 @@
+[package]
+name = "toasty_cake_reload"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.70"
+description = "Zero-dependency hot-reloader for macOS .dylib Rust plugins."
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/jtrostviasat/toasty_cake_reload"
+readme = "README.md"
+keywords = ["hot-reload", "dylib", "plugin", "macos", "dlopen"]
+categories = ["development-tools", "os::macos-apis"]
+
+# Intentionally NO dependencies. Uses only `std` and raw `extern "C"` FFI
+# bindings to libdyld (dlopen/dlsym/dlclose/dlerror) which is part of
+# libSystem on macOS and is linked by default.
+[dependencies]
+
+[lib]
+name = "toasty_cake_reload"
+path = "src/lib.rs"
+
+[[example]]
+name = "host"
+path = "examples/host.rs"
+
+# The `plugin` example is built as a cdylib so it produces a real .dylib
+# that the host can load. Build it with:
+#   cargo build --example plugin --crate-type cdylib
+# (Or use the helper instructions in the README.)
+[[example]]
+name = "plugin"
+path = "examples/plugin.rs"
+crate-type = ["cdylib"]
